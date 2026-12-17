@@ -12,7 +12,14 @@ defmodule CraftplanWeb.Endpoint do
   ]
 
   socket "/live", Phoenix.LiveView.Socket,
-    websocket: [connect_info: [session: @session_options]],
+    websocket: [
+      check_origin: [
+        "https://craftplan.roshanvrazak.co.uk",
+        "http://127.0.0.1:4000",
+        "http://localhost:4000"
+      ],
+      connect_info: [session: @session_options]
+    ],
     longpoll: [connect_info: [session: @session_options]]
 
   # Serve at "/" the static files from "priv/static" directory.
