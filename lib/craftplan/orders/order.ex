@@ -243,11 +243,13 @@ defmodule Craftplan.Orders.Order do
     uuid_primary_key :id
 
     attribute :currency, Craftplan.Types.Currency do
+      public? true
       allow_nil? false
       default :USD
     end
 
     attribute :reference, :string do
+      public? true
       writable? false
 
       default fn ->
@@ -266,83 +268,99 @@ defmodule Craftplan.Orders.Order do
     end
 
     attribute :delivery_date, :utc_datetime do
+      public? true
       allow_nil? false
     end
 
     # Invoicing / payments / discounts
     attribute :invoice_number, :string do
+      public? true
       allow_nil? true
     end
 
     attribute :invoice_status, :atom do
+      public? true
       allow_nil? false
       default :none
       constraints one_of: [:none, :issued, :paid]
     end
 
     attribute :invoiced_at, :utc_datetime do
+      public? true
       allow_nil? true
     end
 
     attribute :payment_method, :atom do
+      public? true
       allow_nil? true
       constraints one_of: [:cash, :card, :bank_transfer, :other]
     end
 
     attribute :discount_type, :atom do
+      public? true
       allow_nil? false
       default :none
       constraints one_of: [:none, :percent, :fixed]
     end
 
     attribute :discount_value, :decimal do
+      public? true
       allow_nil? false
       default 0
     end
 
     attribute :delivery_method, :atom do
+      public? true
       allow_nil? false
       default :delivery
       constraints one_of: [:pickup, :delivery]
     end
 
     attribute :status, Status do
+      public? true
       allow_nil? false
       default :unconfirmed
     end
 
     attribute :payment_status, PaymentStatus do
+      public? true
       allow_nil? false
       default :pending
     end
 
     # Monetary totals (persisted)
     attribute :subtotal, :decimal do
+      public? true
       allow_nil? false
       default 0
     end
 
     attribute :tax_total, :decimal do
+      public? true
       allow_nil? false
       default 0
     end
 
     attribute :shipping_total, :decimal do
+      public? true
       allow_nil? false
       default 0
     end
 
     attribute :discount_total, :decimal do
+      public? true
       allow_nil? false
       default 0
     end
 
     attribute :total, :decimal do
+      public? true
       allow_nil? false
       default 0
     end
 
     attribute :paid_at, :utc_datetime do
+      public? true
       allow_nil? true
     end
 

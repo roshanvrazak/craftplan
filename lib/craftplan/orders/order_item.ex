@@ -143,47 +143,56 @@ defmodule Craftplan.Orders.OrderItem do
     uuid_primary_key :id
 
     attribute :unit_price, :decimal do
+      public? true
       allow_nil? false
     end
 
     attribute :quantity, :decimal do
+      public? true
       allow_nil? false
     end
 
     attribute :status, Craftplan.Orders.OrderItem.Types.Status do
+      public? true
       allow_nil? false
       default :todo
     end
 
     attribute :consumed_at, :utc_datetime do
+      public? true
       allow_nil? true
       description "Timestamp indicating materials were consumed for this item"
     end
 
     attribute :batch_code, :string do
+      public? true
       allow_nil? true
       description "Production batch identifier generated when marking the item done"
     end
 
     attribute :material_cost, :decimal do
+      public? true
       allow_nil? false
       default 0
       description "Material cost allocated to this order item during batch completion"
     end
 
     attribute :labor_cost, :decimal do
+      public? true
       allow_nil? false
       default 0
       description "Labor cost allocated to this order item during batch completion"
     end
 
     attribute :overhead_cost, :decimal do
+      public? true
       allow_nil? false
       default 0
       description "Overhead cost allocated to this order item during batch completion"
     end
 
     attribute :unit_cost, :decimal do
+      public? true
       allow_nil? false
       default 0
       description "Per-unit production cost captured at batch completion"
