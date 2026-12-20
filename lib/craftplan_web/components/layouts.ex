@@ -570,6 +570,13 @@ defmodule CraftplanWeb.Layouts do
         prefix: "/manage/orders"
       },
       %{
+        label: "Sales",
+        navigate: ~p"/manage/sales",
+        icon: :orders,
+        nav_section: :sales,
+        prefix: "/manage/sales"
+      },
+      %{
         label: "Customers",
         navigate: ~p"/manage/customers",
         icon: :customers,

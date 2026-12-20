@@ -25,6 +25,7 @@ defmodule CraftplanWeb.Navigation do
           | :customers
           | :settings
           | :production
+          | :sales
           | :overview
 
   # Orders nav helpers
@@ -178,6 +179,12 @@ defmodule CraftplanWeb.Navigation do
             active?: &__MODULE__.orders_calendar_active?/1
           }
         ]
+      },
+      sales: %{
+        label: "Sales",
+        path: "/manage/sales",
+        pages: %{},
+        sub_links: []
       },
       inventory: %{
         label: "Inventory",

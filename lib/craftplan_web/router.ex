@@ -186,6 +186,9 @@ defmodule CraftplanWeb.Router do
       live "/manage/orders/:reference/edit", OrderLive.Show, :edit
       live "/manage/orders/:reference/invoice", OrderLive.Invoice, :show
 
+      # Sales
+      live "/manage/sales", SalesLive, :index
+
       # Purchasing
       live "/manage/purchasing", PurchasingLive.Index, :index
       live "/manage/purchasing/new", PurchasingLive.Index, :new
