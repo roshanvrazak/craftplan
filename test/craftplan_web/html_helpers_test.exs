@@ -20,6 +20,35 @@ defmodule CraftplanWeb.HtmlHelpersTest do
     end
   end
 
+  describe "order status colors" do
+    test "uses distinct semantic colors for fulfillment states" do
+      statuses = [:confirmed, :in_progress, :ready, :delivered, :completed]
+
+      colors =
+        Enum.map(statuses, fn status ->
+          {HtmlHelpers.order_status_color(status), HtmlHelpers.order_status_bg(status)}
+        end)
+
+      assert Enum.uniq(colors) == colors
+    end
+  end
+
+  describe "format_order_items/1" do
+    test "shows product names and quantities" do
+      items = [
+        %{product: %{name: "Signature Cake 1kg"}, quantity: Decimal.new("5")},
+        %{product: %{name: "Brownie Full"}, quantity: Decimal.new("1")}
+      ]
+
+      assert HtmlHelpers.format_order_items(items) ==
+               "Signature Cake 1kg × 5, Brownie Full × 1"
+    end
+
+    test "shows a dash when an order has no items" do
+      assert HtmlHelpers.format_order_items([]) == "—"
+    end
+  end
+
   describe "format_day_name/2" do
     test "renders short weekday names" do
       assert HtmlHelpers.format_day_name(~D[2024-04-15]) == "Mon"

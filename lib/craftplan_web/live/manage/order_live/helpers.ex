@@ -57,4 +57,15 @@ defmodule CraftplanWeb.OrderLive.Helpers do
       }
     end)
   end
+
+  @doc """
+  Formats the products and quantities shown in the orders table.
+  """
+  def format_order_items([]), do: "—"
+
+  def format_order_items(items) do
+    Enum.map_join(items, ", ", fn item ->
+      "#{item.product.name} × #{Decimal.to_string(item.quantity, :normal)}"
+    end)
+  end
 end

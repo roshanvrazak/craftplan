@@ -163,8 +163,8 @@ defmodule CraftplanWeb.OrderLive.Index do
               </.link>
             </:col>
 
-            <:col :let={{_id, order}} label="Reference">
-              <.kbd>{format_reference(order.reference)}</.kbd>
+            <:col :let={{_id, order}} label="Items">
+              <span class="text-stone-700">{format_order_items(order.items)}</span>
             </:col>
 
             <:col :let={{_id, order}} label="Delivery date">

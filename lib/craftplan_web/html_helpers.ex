@@ -385,11 +385,11 @@ defmodule CraftplanWeb.HtmlHelpers do
   @status_colors %{
     order: %{
       unconfirmed: "text-orange-700 border-orange-600",
-      confirmed: "text-emerald-700 border-emerald-600",
-      in_progress: "text-indigo-700 border-indigo-600",
+      confirmed: "text-blue-700 border-blue-600",
+      in_progress: "text-violet-700 border-violet-600",
       ready: "text-emerald-700 border-emerald-600",
-      delivered: "text-emerald-700 border-emerald-600",
-      completed: "text-emerald-700 border-emerald-600",
+      delivered: "text-sky-700 border-sky-600",
+      completed: "text-teal-700 border-teal-600",
       cancelled: "text-rose-700 border-rose-600",
       default: "text-slate-700 border-slate-600"
     },
@@ -427,11 +427,11 @@ defmodule CraftplanWeb.HtmlHelpers do
   @status_backgrounds %{
     order: %{
       unconfirmed: "bg-yellow-50",
-      confirmed: "bg-green-50",
-      in_progress: "bg-indigo-50",
+      confirmed: "bg-blue-50",
+      in_progress: "bg-violet-50",
       ready: "bg-green-50",
-      delivered: "bg-green-50",
-      completed: "bg-green-50",
+      delivered: "bg-sky-50",
+      completed: "bg-teal-50",
       cancelled: "bg-red-50",
       default: "bg-slate-50"
     },
